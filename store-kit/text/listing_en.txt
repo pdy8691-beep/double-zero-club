@@ -4,8 +4,8 @@ Double Zero Club
 === Short description (80 chars max) ===
 Play free American roulette & slots with virtual chips. 18+. No real-money play.
 
-count: 79
-(Alternate, 75 chars) American roulette and slots with free virtual chips. 18+. No real-money play.
+count: 80 (Play limit: 80)
+(Alternate, 77 chars) American roulette and slots with free virtual chips. 18+. No real-money play.
 
 === Full description (4000 chars max) ===
 Double Zero Club is a small, single-player social casino played only with free virtual chips — an American double-zero roulette wheel on blue felt, and a three-reel, five-line slot machine with a brass lever. One chip balance, one level, two rooms, and no real money anywhere in sight.
