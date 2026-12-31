@@ -6,22 +6,22 @@
 <style>
 html,body{margin:0;padding:0;background:#06131f}
 #stage{width:1080px;height:1920px;overflow:hidden;position:relative;background:#06131f}
-iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;display:block}
+iframe{position:absolute;left:0;top:0;width:432px;height:768px;border:0;display:block;
+  transform-origin:0 0;transform:scale(2.5)}
 </style>
 </head>
 <body>
 <div id="stage"><iframe id="f" src="play.html" title="Double Zero Club"></iframe></div>
 <script>
-// Capture helper: the iframe is a 1080x1920 box; a CSS zoom of 2.5 gives the game a
-// 432x768 phone layout viewport that is rasterised at 1080x1920. devicePixelRatio is
-// reported as 2.5 so the game's canvas buffers are drawn at full capture resolution.
+// Capture helper: the game runs in a 432x768 phone viewport and the frame is
+// scaled 2.5x to fill the 1080x1920 stage. devicePixelRatio is reported as 2.5
+// so the game's canvas buffers are drawn at full capture resolution.
 (function(){
   var f = document.getElementById('f');
   function fit(){
     if (!f.contentWindow || !f.contentDocument) return;
     var w = f.contentWindow, d = f.contentDocument;
     try { Object.defineProperty(w, 'devicePixelRatio', { get: function(){ return 2.5; }, configurable: true }); } catch(e){}
-    d.documentElement.style.zoom = '2.5';
     // desktop Chrome paints a scrollbar on scrolling areas; Android WebView does not. Hide it on this capture stage only.
     if (!d.getElementById('shot-style')) {
       var st = d.createElement('style'); st.id = 'shot-style';
