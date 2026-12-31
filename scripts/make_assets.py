@@ -89,6 +89,14 @@ def paste_masked(base, layer, mask, pos=(0, 0)):
     base.paste(layer, pos, mask)
 
 
+def paint_alpha(base, color, pos, mask):
+    """Alpha-composite a solid colour (r,g,b,a) through an L mask — keeps base alpha intact."""
+    layer = Image.new("RGBA", mask.size, color[:3] + (255,))
+    a = color[3] if len(color) > 3 else 255
+    layer.putalpha(mask.point(lambda v: v * a // 255))
+    base.alpha_composite(layer, (int(pos[0]), int(pos[1])))
+
+
 def text_mask(text, font, padding=8):
     """Render text as an L mask, with its bounding box trimmed."""
     d = ImageDraw.Draw(Image.new("L", (10, 10)))
@@ -139,8 +147,7 @@ def paint_gradient_text(base, text, font, center_xy, grad=gold_v, shadow=True, t
         x, y = map(int, center_xy)
     if shadow:
         sh = m.filter(ImageFilter.GaussianBlur(max(2, h * 0.02)))
-        dark = Image.new("RGBA", m.size, (0, 0, 0, shadow_alpha))
-        base.paste(dark, (x + shadow_off[0], y + shadow_off[1]), sh)
+        paint_alpha(base, (0, 0, 0, shadow_alpha), (x + shadow_off[0], y + shadow_off[1]), sh)
     g = grad(m.size)
     base.paste(g, (x, y), m)
     return (x, y, x + w, y + h)
@@ -268,7 +275,7 @@ def draw_center_monogram(canvas, cx, cy, R, big="00", small="CLUB"):
         f_small = ImageFont.truetype(BC_SEMI, int(R * 0.25))
         m2 = tracked_text_mask(small, f_small, tracking=int(R * 0.12))
         x = int(cx - m2.width / 2); y = int(cy + R * 0.43 - m2.height / 2)
-        canvas.paste(Image.new("RGBA", m2.size, (240, 222, 178, 240)), (x, y), m2)
+        paint_alpha(canvas, (240, 222, 178, 240), (x, y), m2)
 
 
 def rounded_rect_mask(size, box, radius):
@@ -378,13 +385,13 @@ def make_feature():
 
     sub = "AMERICAN ROULETTE  ·  SLOTS"
     m = tracked_text_mask(sub, f_sub, tracking=3 * S)
-    img.paste(Image.new("RGBA", m.size, IVORY + (245,)), (x0, 304 * S), m)
+    paint_alpha(img, IVORY + (245,), (x0, 304 * S), m)
     tag = "FREE VIRTUAL CHIPS  ·  NO ADS  ·  OFFLINE"
     m2 = tracked_text_mask(tag, f_tag, tracking=2 * S)
-    img.paste(Image.new("RGBA", m2.size, GOLD_HI + (255,)), (x0, 356 * S), m2)
+    paint_alpha(img, GOLD_HI + (255,), (x0, 356 * S), m2)
     fine = "Virtual chips only. No real money gambling or prizes. 18+"
     m3 = text_mask(fine, f_fine)
-    img.paste(Image.new("RGBA", m3.size, (240, 228, 200, 215)), (x0 - 8 * S + 2, 420 * S), m3)
+    paint_alpha(img, (240, 228, 200, 230), (x0 - 8 * S + 2, 420 * S), m3)
 
     return img.resize((W, H), Image.LANCZOS)
 
