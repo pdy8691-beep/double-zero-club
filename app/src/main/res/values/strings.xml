@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Double Zero Club</string>
+    <string name="title_activity_main">Double Zero Club</string>
+    <string name="package_name" translatable="false">com.parkdoyeon.doublezero</string>
+    <string name="custom_url_scheme" translatable="false">com.parkdoyeon.doublezero</string>
+</resources>

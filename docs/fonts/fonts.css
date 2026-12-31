@@ -1,0 +1,7 @@
+/* Locally bundled Google Fonts (SIL Open Font License 1.1) — latin subset only, so the game runs fully offline. */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url('./Barlow-400-latin.woff2') format('woff2');}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url('./Barlow-500-latin.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url('./BarlowCondensed-500-latin.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url('./BarlowCondensed-600-latin.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('./BarlowCondensed-700-latin.woff2') format('woff2');}
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url('./Limelight-400-latin.woff2') format('woff2');}

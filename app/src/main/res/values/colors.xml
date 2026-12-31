@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_ink">#06131F</color>
+    <color name="brand_brass">#E2B04A</color>
+    <color name="colorPrimary">#06131F</color>
+    <color name="colorPrimaryDark">#06131F</color>
+    <color name="colorAccent">#E2B04A</color>
+</resources>
