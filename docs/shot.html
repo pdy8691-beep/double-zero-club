@@ -22,6 +22,12 @@ iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;displa
     var w = f.contentWindow, d = f.contentDocument;
     try { Object.defineProperty(w, 'devicePixelRatio', { get: function(){ return 2.5; }, configurable: true }); } catch(e){}
     d.documentElement.style.zoom = '2.5';
+    // desktop Chrome paints a scrollbar on scrolling areas; Android WebView does not. Hide it on this capture stage only.
+    if (!d.getElementById('shot-style')) {
+      var st = d.createElement('style'); st.id = 'shot-style';
+      st.textContent = '*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important} *{scrollbar-width:none!important}';
+      (d.head || d.documentElement).appendChild(st);
+    }
     try { w.dispatchEvent(new Event('resize')); } catch(e){}
   }
   f.addEventListener('load', function(){ fit(); setTimeout(fit, 300); });
