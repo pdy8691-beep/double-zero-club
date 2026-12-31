@@ -2,35 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Double Zero Club · 1080x1920 capture stage</title>
+<title>Double Zero Club · phone capture stage (432x768 CSS px)</title>
 <style>
 html,body{margin:0;padding:0;background:#06131f}
-#stage{width:1080px;height:1920px;overflow:hidden;position:relative;background:#06131f}
-iframe{position:absolute;left:0;top:0;width:432px;height:768px;border:0;display:block;
-  transform-origin:0 0;transform:scale(2.5)}
+#stage{width:432px;height:768px;overflow:hidden;position:relative;background:#06131f}
+iframe{position:absolute;left:0;top:0;width:432px;height:768px;border:0;display:block}
 </style>
 </head>
 <body>
 <div id="stage"><iframe id="f" src="play.html" title="Double Zero Club"></iframe></div>
 <script>
-// Capture helper: the game runs in a 432x768 phone viewport and the frame is
-// scaled 2.5x to fill the 1080x1920 stage. devicePixelRatio is reported as 2.5
-// so the game's canvas buffers are drawn at full capture resolution.
+// Capture helper: the game runs in a true 432x768 phone viewport. With browser zoom at 250%
+// (devicePixelRatio 2.5) the 432x768 stage renders at 1080x1920 physical pixels, with the
+// same pixel ratio the game sees on a phone, so nothing inside the game is rescaled.
 (function(){
   var f = document.getElementById('f');
-  function fit(){
-    if (!f.contentWindow || !f.contentDocument) return;
-    var w = f.contentWindow, d = f.contentDocument;
-    try { Object.defineProperty(w, 'devicePixelRatio', { get: function(){ return 2.5; }, configurable: true }); } catch(e){}
-    // desktop Chrome paints a scrollbar on scrolling areas; Android WebView does not. Hide it on this capture stage only.
-    if (!d.getElementById('shot-style')) {
-      var st = d.createElement('style'); st.id = 'shot-style';
-      st.textContent = '*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important} *{scrollbar-width:none!important}';
-      (d.head || d.documentElement).appendChild(st);
-    }
-    try { w.dispatchEvent(new Event('resize')); } catch(e){}
-  }
-  f.addEventListener('load', function(){ fit(); setTimeout(fit, 300); });
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentDocument;
+      if (!d.getElementById('shot-style')) {
+        var st = d.createElement('style'); st.id = 'shot-style';
+        // desktop Chrome paints a scrollbar on scrolling areas; Android WebView does not. Capture stage only.
+        st.textContent = '*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important} *{scrollbar-width:none!important}';
+        (d.head || d.documentElement).appendChild(st);
+      }
+    } catch(e){}
+  });
 })();
 </script>
 </body>
