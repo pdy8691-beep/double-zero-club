@@ -57,6 +57,8 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .ico small{font-size:10px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;opacity:.8}
 .ico.ready{color:var(--brass-hi);animation:nudge 1.6s ease-in-out infinite}
 .ico.ready small{opacity:1}
+@media (max-width:379px){.bar{gap:4px;padding:0 6px}}
+@media (max-width:339px){.mark-t{display:none}}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 </style>
 <header class="bar">
@@ -143,7 +145,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .o.two{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px}
 .hit{position:relative;z-index:1;animation:hit .9s ease-in-out infinite}
 @keyframes hit{0%,100%{box-shadow:0 0 0 2px var(--brass-hi),0 0 10px 2px rgba(255,231,163,.5)}50%{box-shadow:0 0 0 2px #fff,0 0 20px 6px rgba(255,231,163,.9)}}
-.layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none}
 .cp{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;letter-spacing:-.02em;color:var(--t);
   background:radial-gradient(circle,var(--c) 0 55%,transparent 57%),repeating-conic-gradient(var(--e) 0 18deg,var(--c) 18deg 45deg);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.55),0 4px 6px rgba(0,0,0,.4);transition:opacity .5s,transform .5s}
 .cp.pop{animation:pop .22s cubic-bezier(.2,1.5,.5,1)}
@@ -189,7 +191,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .tray{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:58px;padding:0 12px 4px}
 .chip{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--t);
   background:radial-gradient(circle,var(--c) 0 53%,transparent 55%),repeating-conic-gradient(var(--e) 0 15deg,var(--c) 15deg 45deg);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.6),0 5px 8px rgba(0,0,0,.4);transition:transform .15s}
-.chip::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--t) 55%,transparent)}
+.chip::before{content:"";position:absolute;top:8px;right:8px;bottom:8px;left:8px;border-radius:50%;border:1.5px dashed var(--t);border:1.5px dashed color-mix(in srgb,var(--t) 55%,transparent)}
 .chip span{position:relative}
 .chip.sel{transform:translateY(-8px);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.3),0 0 0 2.5px var(--brass-hi),0 10px 12px rgba(0,0,0,.5)}
 .actions{display:flex;gap:8px;padding:6px 10px 10px}
@@ -221,8 +223,8 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .hero h1{font-family:var(--display);font-weight:400;font-size:33px;line-height:1.05;color:var(--brass-hi);text-wrap:balance;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 .hero p{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
 .room{position:relative;flex:1 1 150px;min-height:150px;max-height:230px;width:100%;border:1.5px solid var(--brass);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 8px 18px rgba(0,0,0,.4)}
-.room canvas{position:absolute;inset:0;width:100%;height:100%}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,20,0) 28%,rgba(3,12,20,.88));pointer-events:none}
+.room canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+.room::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(3,12,20,0) 28%,rgba(3,12,20,.88));pointer-events:none}
 .room .meta{position:absolute;z-index:1;left:14px;right:104px;bottom:12px;display:flex;flex-direction:column;gap:4px}
 .room .rn{font-family:var(--display);font-weight:400;font-size:29px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 .room .tag{font-size:14px;letter-spacing:.03em;opacity:.92}
@@ -231,6 +233,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .room:active .go{transform:translateY(2px)}
 .perks{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .perk{min-width:0;padding:9px 12px 10px;border-radius:12px;background:rgba(3,18,31,.45);box-shadow:inset 0 0 0 1px rgba(226,176,74,.45);display:flex;flex-direction:column;gap:3px;text-align:left;line-height:1.1}
+.perk.wide{grid-column:1/-1}.perk:disabled{opacity:.6}
 .perk.ready{box-shadow:inset 0 0 0 1.5px var(--brass-hi)}
 .perk span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .perk b{font-size:19px;color:var(--brass-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -240,7 +243,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
   <div class="hero">
     <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h1>Double Zero Club</h1>
-    <p>Two rooms · one stack of chips</p>
+    <p>18+ · Virtual chips only</p>
   </div>
   <button class="room" data-go="roulette" aria-label="Play roulette">
     <canvas id="artR" aria-hidden="true"></canvas>
@@ -255,8 +258,9 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
   <div class="perks">
     <button class="perk" id="perkGift"><span>Free chips</span><b id="perkGiftV">Collect 20,000</b><small>Every 5 minutes</small></button>
     <div class="perk"><span id="perkLvlT">Level 1</span><b id="perkLvlV">0 / 300 XP</b><small id="perkLvlS">Next level pays 10,000</small></div>
+    <button class="perk wide" id="perkAd" hidden disabled><span>Watch an ad</span><b id="perkAdV">No ad right now</b><small>Optional · a finished ad adds 50,000 free chips · up to 6 a day</small></button>
   </div>
-  <p class="fine" style="text-align:center">Free to play. No real money and no prizes.</p>
+  <p class="fine" style="text-align:center">Intended for adults (18+). Free to play. No real money gambling and no prizes.</p>
 </div>
 
 <!-- slots room -->
@@ -319,12 +323,12 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 
 <!-- spin stage, celebrations, messages -->
 <style>
-.shade{position:absolute;inset:0;z-index:20;background:rgba(3,10,18,.82);opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,238,216,.5)}
+.shade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:20;background:rgba(3,10,18,.82);opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,238,216,.5)}
 .spinning .shade{opacity:1;pointer-events:auto}
 .banner{position:absolute;z-index:45;left:0;right:0;top:var(--bannerY);text-align:center;pointer-events:none;opacity:0;transform:scale(.5)}
 .banner.on{opacity:1;transform:scale(1);transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .2s}
 .banner h2{font-family:var(--display);font-weight:400;font-size:46px;line-height:1.05;background:linear-gradient(#fff8d8,#e9bb57 58%,#a9741b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(255,220,130,.45))}
-#fx{position:absolute;inset:0;z-index:50;width:100%;height:100%;pointer-events:none}
+#fx{position:absolute;top:0;right:0;bottom:0;left:0;z-index:50;width:100%;height:100%;pointer-events:none}
 .toast{position:absolute;z-index:70;left:50%;top:calc(var(--bar) + 10px);transform:translate(-50%,-12px);max-width:88%;padding:8px 16px;border-radius:99px;background:#0a1d2d;box-shadow:inset 0 0 0 1px var(--brass),0 8px 18px rgba(0,0,0,.5);font-size:15px;letter-spacing:.03em;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -335,7 +339,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 
 <!-- house rules sheet -->
 <style>
-.sheet{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;background:rgba(2,8,14,.7)}
+.sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:flex-end;background:rgba(2,8,14,.7)}
 .card{width:100%;max-height:88%;display:flex;flex-direction:column;background:#0a2134;border-top:2px solid var(--brass);border-radius:18px 18px 0 0;animation:rise .3s ease-out}
 @keyframes rise{from{transform:translateY(30%);opacity:0}}
 .card header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px 16px}
@@ -395,7 +399,10 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
       <h3>Your play</h3>
       <div class="stats"><div><span>Spins</span><b id="stSpins">0</b></div><div><span>Best win</span><b id="stBest">0</b></div><div><span>Level</span><b id="stLvl">1</b></div></div>
       <button class="btn" id="resetBtn" style="flex:none">Start over with 100,000 chips</button>
-      <p class="fine">For entertainment only. Chips are free, have no cash value, and cannot be bought, sold or cashed out. This game offers no real money gambling and no prizes. Winning here says nothing about results at real money gambling. Intended for adults.</p>
+      <p class="fine">For entertainment only. Chips are free, have no cash value, and cannot be bought, sold or cashed out. This game offers no real money gambling and no prizes. Winning here says nothing about results at real money gambling. Intended for adults aged 18 and over.</p>
+      <h3>Privacy</h3>
+      <p class="fine">Double Zero Club has no account. Chips, level, settings and statistics are saved only on this phone; clear the app's storage to erase them. The Android app shows ads from Google AdMob, which collects device data such as the advertising ID and IP address to do that. <a href="https://pdy8691-beep.github.io/double-zero-club/privacy.html" target="_blank" rel="noopener" style="color:var(--brass-hi)">Read the full privacy policy</a></p>
+      <button class="btn" id="adPriv" style="flex:none" hidden>Ad privacy choices</button>
     </div>
   </div>
 </div>
@@ -410,7 +417,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 @keyframes shk2{10%{transform:translate(-9px,5px) scale(1.012)}24%{transform:translate(8px,-6px) scale(1.012)}38%{transform:translate(-6px,4px)}54%{transform:translate(4px,-3px)}72%{transform:translate(-2px,2px)}}
 .ringfx{position:absolute;z-index:55;width:var(--s,80px);height:var(--s,80px);margin:calc(var(--s,80px) / -2) 0 0 calc(var(--s,80px) / -2);border-radius:50%;border:3px solid var(--rc,#ffe7a3);box-shadow:0 0 16px 2px var(--rc,#ffe7a3),inset 0 0 10px var(--rc,#ffe7a3);opacity:0;pointer-events:none;animation:ringfx .55s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes ringfx{from{transform:scale(.25);opacity:.95}to{transform:scale(2.6);opacity:0}}
-.flash{position:absolute;inset:0;z-index:54;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% var(--fy,55%),rgba(255,244,205,.8),rgba(255,231,163,.28) 45%,transparent 75%)}
+.flash{position:absolute;top:0;right:0;bottom:0;left:0;z-index:54;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% var(--fy,55%),rgba(255,244,205,.8),rgba(255,231,163,.28) 45%,transparent 75%)}
 .flash.go{animation:flashgo .5s ease-out}
 @keyframes flashgo{from{opacity:1}to{opacity:0}}
 .delta{position:absolute;z-index:58;font-size:17px;font-weight:700;color:var(--brass-hi);text-shadow:0 1px 0 #000,0 0 8px rgba(0,0,0,.8);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;animation:deltaUp 1.25s ease-out forwards}
@@ -422,7 +429,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 
 /* the spin button: glass, a glow and a sheen while it is ready, a hard press */
 .spin{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;transition:transform .09s,filter .2s}
-.spin::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 48%)}
+.spin::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 48%)}
 .spin::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-60%;width:36%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);opacity:0}
 .spin small{font-family:var(--ui);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
 .spin:not(.ready):not(.busy){filter:saturate(.5) brightness(.85)}
@@ -441,7 +448,7 @@ button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
 .btn:active{background:rgba(226,176,74,.28)}
 
 /* roulette: rays behind the wheel, the number arriving, chips landing */
-.rays{position:absolute;inset:-36%;z-index:-1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .6s;background:repeating-conic-gradient(rgba(255,231,163,0) 0 9deg,rgba(255,231,163,.2) 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 34%,transparent 70%);mask:radial-gradient(circle,#000 34%,transparent 70%);animation:raysSpin 16s linear infinite paused}
+.rays{position:absolute;top:-36%;right:-36%;bottom:-36%;left:-36%;z-index:-1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .6s;background:repeating-conic-gradient(rgba(255,231,163,0) 0 9deg,rgba(255,231,163,.2) 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 34%,transparent 70%);mask:radial-gradient(circle,#000 34%,transparent 70%);animation:raysSpin 16s linear infinite paused}
 .spinning .rays{opacity:1;animation-play-state:running}
 @keyframes raysSpin{to{transform:rotate(360deg)}}
 .callout.on .num{animation:numPop .5s cubic-bezier(.2,1.7,.4,1)}
@@ -484,7 +491,8 @@ const colorOf=n=>(n===0||n===37)?"green":REDS.has(n)?"red":"black";
 const labelOf=n=>n===37?"00":String(n);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const fmt=n=>Math.round(n).toLocaleString("en-US");
-const fmtShort=n=>n>=1e6?+(n/1e6).toFixed(n%1e6?1:0)+"M":n>=1e3?+(n/1e3).toFixed(n%1e3?1:0)+"K":String(n);
+const fmtShort=n=>n>=1e9?+(n/1e9).toFixed(1)+"B":n>=1e6?+(n/1e6).toFixed(n%1e6?1:0)+"M":n>=1e3?+(n/1e3).toFixed(n%1e3?1:0)+"K":String(n);
+const fmtBal=n=>n<1e8?fmt(n):n<1e9?(Math.floor(n/1e4)/100).toFixed(2)+"M":n<1e12?(Math.floor(n/1e7)/100).toFixed(2)+"B":(Math.floor(n/1e10)/100).toFixed(2)+"T"; // the top bar stays on one line
 const CHIPS=[100,500,1000,5000,25000];
 const chipTier=a=>{let t=0;for(let i=0;i<CHIPS.length;i++)if(a>=CHIPS[i])t=i;return t};
 const PAY={straight:35,split:17,street:11,trio:11,corner:8,topline:6,sixline:5};
@@ -599,21 +607,21 @@ function rndInt(n){
 const $=id=>document.getElementById(id);
 const app=$("app");
 const START=100000,BONUS=20000,BONUS_MS=5*60*1000,REFILL=50000,MINBET=100,KEY="dzc.v1";
-const DEF={bal:START,xp:0,lvl:1,hist:[],last:[],bonusAt:0,snd:true,spins:0,best:0,chip:1,lastWin:0,sbet:1,sspins:0};
+const DEF={bal:START,xp:0,lvl:1,hist:[],last:[],bonusAt:0,snd:true,spins:0,best:0,chip:1,lastWin:0,sbet:1,sspins:0,adDay:"",adN:0,rwN:0,adAt:0,rwAt:0};
 let S=null,started=false,locked=false,lastKey=null,rz=0,toastT=0;
 const bets=new Map(),undo=[];
 const WHEEL={rot:Math.PI,ball:null,hi:null,bowl:null,rotor:null,gloss:null};
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- saved state ---- */
-const persist=()=>({bal:S.bal,xp:S.xp,lvl:S.lvl,hist:S.hist,last:S.last,bonusAt:S.bonusAt,snd:S.snd,spins:S.spins,best:S.best,chip:S.chip,lastWin:S.lastWin,sbet:S.sbet,sspins:S.sspins});
+const persist=()=>({bal:S.bal,xp:S.xp,lvl:S.lvl,hist:S.hist,last:S.last,bonusAt:S.bonusAt,snd:S.snd,spins:S.spins,best:S.best,chip:S.chip,lastWin:S.lastWin,sbet:S.sbet,sspins:S.sspins,adDay:S.adDay,adN:S.adN,rwN:S.rwN,adAt:S.adAt,rwAt:S.rwAt});
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(persist()))}catch(e){}}
 
 /* ---- sound: small synthesized cues ---- */
 let AC=null,master=null;const roll={src:null,g:null};
 function audio(){
-  if(!S||!S.snd)return null;
+  if(!S||!S.snd||document.hidden||ad.open)return null;
   try{
     if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}
     if(AC.state==="suspended")AC.resume();
@@ -664,6 +672,8 @@ function rollStart(){
 }
 function rollSet(v){if(roll.g)roll.g.gain.value=v}
 function rollStop(){try{roll.src&&roll.src.stop()}catch(e){}roll.src=roll.g=null}
+
+document.addEventListener("visibilitychange",()=>{if(!AC)return;try{if(document.hidden)AC.suspend();else if(S&&S.snd&&!ad.open)AC.resume()}catch(e){}}); // silent while the app is behind others
 
 /* ---- small UI helpers ---- */
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2400)}
@@ -889,16 +899,17 @@ function placeDolly(){
   d.style.left=(r.left+r.width*.82-fr.left)+"px";d.style.top=(r.top+r.height/2-fr.top)+"px";d.hidden=false;
 }
 function clearMarks(){const h=document.querySelector(".hit");if(h)h.classList.remove("hit");$("dolly").hidden=true}
-function renderBal(){$("bal").textContent=fmt(avail());$("betTotal").textContent=fmt(totalBet())}
+function renderBal(){balTok++;$("bal").textContent=fmtBal(locked&&view==="roulette"?S.bal:avail());$("betTotal").textContent=fmt(totalBet())}
 function renderLvl(){$("lvl").textContent=S.lvl;$("xpFill").style.width=Math.min(100,S.xp/xpNeed(S.lvl)*100)+"%"}
 function renderHist(){
   $("hist").innerHTML=S.hist.length?S.hist.slice(0,7).map(n=>'<i class="'+colorOf(n)+'">'+labelOf(n)+"</i>").join(""):"<em>No spins yet</em>";
 }
 function renderGift(){
+  if(S.bonusAt>Date.now()+BONUS_MS)S.bonusAt=Date.now()+BONUS_MS; // the phone clock was set back
   const left=S.bonusAt-Date.now(),b=$("giftBtn");
   if(left<=0){b.classList.add("ready");$("giftT").textContent="Free"}
   else{b.classList.remove("ready");const s=Math.ceil(left/1000);$("giftT").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-  lobbyTick();
+  lobbyTick();adRender();
 }
 function updateButtons(){
   const has=bets.size>0,d=$("dblBtn"),sp=$("spinBtn");
@@ -957,6 +968,7 @@ function spin(){
   const up=applyXP(S,total);S.bal+=up.bonus;
   S.hist.unshift(n);if(S.hist.length>16)S.hist.length=16;
   S.last=list;save();sessAdd("r",res.ret-total);
+  balTok++;$("bal").textContent=fmtBal(before);
   updateButtons();$("callout").classList.remove("on");$("coOut").textContent="";$("coOut").className="out";
   WHEEL.hi=null;app.classList.add("spinning");
   let phase=0,timer=0;
@@ -991,6 +1003,7 @@ function spin(){
   $("shade").onclick=()=>{if(phase===0)ctl.skip();else if(phase===2)finish()};
 }
 function settleUI(n,res,up,before){
+  const id=S.spins;
   renderHist();renderLvl();
   const cell=cellOf(n),dol=$("dolly"),[hx,hy]=center(cell);
   cell.classList.add("hit");placeDolly();dol.classList.remove("drop");void dol.offsetWidth;dol.classList.add("drop");ringAt(hx,hy,56);
@@ -1003,7 +1016,10 @@ function settleUI(n,res,up,before){
   });
   $("betTotal").textContent="0";
   countTo($("lastWin"),0,res.ret,600);
-  if(S.bal>before)flyCoins(hx,hy,res.ret?14:6,()=>{countTo($("bal"),before,S.bal,800);balDelta(S.bal-before)}); // the winnings travel up to the balance
+  if(S.bal>before)flyCoins(hx,hy,res.ret?14:6,()=>{
+    if(S.spins!==id)return; // a slow phone can deliver the coins after the next spin has begun
+    if(locked)animBal(before,S.bal,800);else renderBal();
+    balDelta(S.bal-before)}); // the winnings travel up to the balance
   const name=labelOf(n)+" "+colorOf(n);
   setHint(res.ret?name+" pays "+fmt(res.ret):name+". No win this spin");
   if(up.ups)toast("Level "+S.lvl+" reached. Bonus +"+fmt(up.bonus)+" chips");
@@ -1053,12 +1069,12 @@ function bind(){
     const rb=$("resetBtn");rb.textContent="Start over with "+fmt(START)+" chips";rb.dataset.arm="";sheet.hidden=false;$("sheetX").focus()};
   $("sheetX").onclick=close;sheet.addEventListener("click",e=>{if(e.target===sheet)close()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)close()});
-  $("sndBtn").onclick=()=>{S.snd=!S.snd;save();$("sndBtn").setAttribute("aria-checked",S.snd);$("sndBtn").textContent=S.snd?"On":"Off";if(S.snd)sfx.chip()};
+  $("sndBtn").onclick=()=>{S.snd=!S.snd;save();$("sndBtn").setAttribute("aria-checked",S.snd);$("sndBtn").textContent=S.snd?"On":"Off";if(S.snd)sfx.chip();else rollStop();adMute()};
   $("resetBtn").onclick=()=>{
     const rb=$("resetBtn");
     if(locked)return;
     if(!rb.dataset.arm){rb.dataset.arm="1";rb.textContent="Tap again to erase chips, level and history";return}
-    S=Object.assign({},DEF,{snd:S.snd,hist:[],last:[]});bets.clear();undo.length=0;lastKey=null;clearMarks();
+    S=Object.assign({},DEF,{snd:S.snd,hist:[],last:[],adDay:S.adDay,adN:S.adN,rwN:S.rwN,adAt:S.adAt,rwAt:S.rwAt});bets.clear();undo.length=0;lastKey=null;clearMarks();
     WHEEL.rot=Math.PI;WHEEL.ball=null;WHEEL.hi=null;save();drawWheel();renderAll();setHint("Tap the felt to place a chip");close();toast("New table. "+fmt(START)+" chips.");
   };
 }
@@ -1070,6 +1086,7 @@ function start(d){
   if(started)return;started=true;
   S=Object.assign({},DEF,load(),d&&typeof d==="object"?d:{});
   S.bal=Math.max(0,Math.floor(+S.bal||0));S.lvl=Math.max(1,S.lvl|0);S.xp=Math.max(0,+S.xp||0);S.lastWin=Math.max(0,+S.lastWin||0);
+  for(const k of["bonusAt","spins","best","adN","rwN","adAt","rwAt"])S[k]=Math.max(0,Math.floor(+S[k]||0));
   if(!Array.isArray(S.hist))S.hist=[];if(!Array.isArray(S.last))S.last=[];
   S.hist=S.hist.filter(n=>Number.isInteger(n)&&n>=0&&n<=37);
   S.last=S.last.filter(b=>b&&b.key&&Array.isArray(b.nums)&&b.amount>0);
@@ -1082,6 +1099,113 @@ function start(d){
   if(window.ResizeObserver)new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)}).observe(app);
   else addEventListener("resize",layout);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildArt();drawWheel();casinoFonts()});
+}
+</script>
+
+<script src="ads-config.js"></script>
+<script id="ads">
+"use strict";
+/* ---- ads (Android app only; on the web and without real ids in a release build nothing here runs) ----
+   Rewarded: only when the player taps "Watch an ad" in the lobby. Interstitial: only on the way back to the lobby, never on a table, never at start.
+   Gambling ads are not allowed in this app (Play policy), so the rating cap stays at Teen and the AdMob category "Gambling & Betting" stays blocked. */
+const AD={REWARD:50000,RW_DAY:6,RW_GAP:120000,FIRST:20,SPINS:10,GAP:300000,DAY:6,FRESH:50*60000,START_MS:6000};
+const ad={on:false,open:false,busy:false,inter:0,rew:0,interReq:0,rewReq:0,npa:false,privacy:false,starting:false,earned:false,end:null,t:0,sub:null,test:false,lastSpins:0};
+const adPlugin=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.AdMob||null};
+const adCfg=()=>window.DZC_ADS||{};
+const adCall=(m,o)=>{try{return Promise.resolve(adPlugin()[m](o||{}))}catch(e){return Promise.reject(e)}};
+const adOpt=id=>{const o={adId:id,isTesting:ad.test};if(ad.npa)o.npa=true;return o};
+const adSpins=()=>S.spins+S.sspins;
+function adDay(){ // daily counts start again at local midnight; a clock set back cannot stretch the gaps
+  const d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),now=Date.now();
+  if(S.adDay!==k){S.adDay=k;S.adN=0;S.rwN=0}
+  if(S.adAt>now)S.adAt=now;if(S.rwAt>now)S.rwAt=now;
+}
+const adPossible=()=>!!adPlugin()&&!!adCfg().rewarded&&(adCfg().real===true||window.Capacitor.DEBUG===true);
+const adEurope=()=>{try{return /^(Europe|Atlantic|Arctic)\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/")}catch(e){return true}};
+async function adStart(){ // consent first, then the SDK, then the first ads. Any failure leaves the game without ads.
+  if(ad.on||ad.starting||!adPossible()||navigator.onLine===false)return;
+  ad.starting=true;
+  try{
+    ad.test=adCfg().real!==true||window.Capacitor.DEBUG===true;
+    let i;
+    try{
+      i=await adCall("requestConsentInfo");
+      if(i.status==="REQUIRED"&&i.isConsentFormAvailable)i=await adCall("showConsentForm");
+      ad.npa=false;ad.privacy=i.privacyOptionsRequirementStatus==="REQUIRED";
+      if(i.canRequestAds!==true)return;
+    }catch(e){ad.npa=true;if(adEurope())return} // no answer on consent: no ads where consent is required, plain ads elsewhere
+    await adCall("initialize",{initializeForTesting:ad.test,maxAdContentRating:"Teen"});
+    if(!ad.sub){
+      const on=(n,f)=>Promise.resolve(adPlugin().addListener(n,f));
+      ad.sub=await Promise.all([
+        on("interstitialAdShowed",()=>adShown("inter")),on("interstitialAdDismissed",()=>adClosed(true)),on("interstitialAdFailedToShow",()=>adClosed(false)),
+        on("onRewardedVideoAdShowed",()=>adShown("reward")),on("onRewardedVideoAdReward",adEarn),on("onRewardedVideoAdFailedToShow",()=>adClosed(false)),
+        on("onRewardedVideoAdDismissed",()=>setTimeout(()=>adClosed(true),200))]); // the reward can arrive just after the close
+    }
+    ad.on=true;adMute();adLoad();
+  }catch(e){}
+  finally{ad.starting=false;adRender()}
+}
+function adMute(){if(ad.on)adCall("setApplicationMuted",{muted:!S.snd}).catch(()=>{})}
+function adLoad(){
+  if(!ad.on||navigator.onLine===false)return;
+  const now=Date.now(),c=adCfg();
+  if(now-ad.inter>AD.FRESH&&now-ad.interReq>60000){ad.inter=0;ad.interReq=now;adCall("prepareInterstitial",adOpt(c.interstitial)).then(()=>{ad.inter=Date.now()},()=>{})}
+  if(now-ad.rew>AD.FRESH&&now-ad.rewReq>60000){ad.rew=0;ad.rewReq=now;adCall("prepareRewardVideoAd",adOpt(c.rewarded)).then(()=>{ad.rew=Date.now();adRender()},()=>{})}
+}
+function adShown(kind){if(!ad.busy){ad.busy=kind;ad.earned=false} // it came up after we had stopped waiting: still counted, still paid
+  ad.open=true;clearTimeout(ad.t);rollStop();try{AC&&AC.suspend()}catch(e){}}
+function adEarn(){ // paid and saved at once, so closing the app on the ad cannot lose it. Once per ad.
+  if(ad.busy!=="reward"||ad.earned)return;
+  ad.earned=true;adDay();S.bal+=AD.REWARD;S.rwN++;S.rwAt=S.adAt=Date.now();save();
+}
+function adClosed(shown){
+  if(!ad.busy)return;
+  clearTimeout(ad.t);
+  const kind=ad.busy,got=ad.earned;ad.busy=false;ad.open=false;ad.earned=false;
+  if(kind==="inter"){ad.inter=0;ad.interReq=0;if(shown){adDay();S.adN++;S.adAt=Date.now();ad.lastSpins=adSpins();save()}}
+  else{ad.rew=0;ad.rewReq=0;renderBal();updateButtons();
+    if(got){toast("+"+fmt(AD.REWARD)+" free chips");balDelta(AD.REWARD)}else toast(shown?"Ad closed early. No chips added.":"No ad available right now.")}
+  try{if(AC&&S.snd&&!document.hidden)AC.resume()}catch(e){}
+  if(got)sfx.win(0);
+  adLoad();adRender();
+}
+function adPresent(kind,method){
+  ad.busy=kind;ad.earned=false;
+  const cancel=()=>{if(ad.busy===kind&&!ad.open)adClosed(false)};
+  ad.t=setTimeout(cancel,AD.START_MS);
+  adCall(method).then(r=>{if(kind==="reward"&&r&&r.amount!==undefined)adEarn()},cancel);
+}
+function adLeaveRoom(){ // back in the lobby after a stretch of play
+  adStart();if(!ad.on)return;
+  adDay();const now=Date.now();
+  if(ad.busy||now-ad.inter>AD.FRESH||navigator.onLine===false){adLoad();return}
+  if(adSpins()<AD.FIRST||adSpins()-ad.lastSpins<AD.SPINS||S.adN>=AD.DAY||now-S.adAt<AD.GAP)return;
+  adPresent("inter","showInterstitial");
+}
+function adWatch(){
+  adDay();
+  if(locked||ad.busy||!adReady())return;
+  adPresent("reward","showRewardVideoAd");adRender();
+}
+const adReady=()=>ad.on&&ad.rew>0&&Date.now()-ad.rew<AD.FRESH&&S.rwN<AD.RW_DAY&&Date.now()-S.rwAt>=AD.RW_GAP;
+function adRender(){
+  const b=$("perkAd");if(!S||!casinoReady)return;
+  b.hidden=!adPossible();if(b.hidden)return; // the button keeps its place from the first frame, so nothing moves under a finger
+  adDay();
+  const left=Math.ceil((S.rwAt+AD.RW_GAP-Date.now())/1000),ok=adReady()&&!ad.busy;
+  b.disabled=!ok;b.classList.toggle("ready",ok);
+  $("perkAdV").textContent=S.rwN>=AD.RW_DAY?"Back tomorrow":left>0?"Back in "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):ok?"Get "+fmt(AD.REWARD)+" chips":"No ad right now";
+  $("adPriv").hidden=!ad.privacy;
+}
+function adInit(){
+  ad.lastSpins=adSpins();
+  $("perkAd").onclick=adWatch;
+  $("adPriv").onclick=()=>adCall("showPrivacyOptionsForm").catch(()=>{});
+  document.addEventListener("pointerdown",()=>{if(ad.open)adClosed(true)},true); // a touch reaches the game only when no ad covers it, even if the close event was lost
+  addEventListener("online",adStart);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){adStart();adLoad();adRender()}});
+  adRender();adStart();
 }
 </script>
 
@@ -1223,7 +1347,7 @@ function countLine(to){
 }
 function animBal(from,to,ms){
   const tok=++balTok,t0=performance.now(),el=$("bal");
-  (function f(now){if(tok!==balTok)return;const u=Math.min((now-t0)/ms,1);el.textContent=fmt(from+(to-from)*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(f)})(t0);
+  (function f(now){if(tok!==balTok)return;const u=Math.min((now-t0)/ms,1);if(u<1){el.textContent=fmtBal(from+(to-from)*(1-Math.pow(1-u,3)));requestAnimationFrame(f)}else renderBal()})(t0);
 }
 function renderSlots(){
   if(!casinoReady)return;
@@ -1255,7 +1379,7 @@ function spinSlots(fromLever){
   const up=applyXP(S,bet);S.bal+=up.bonus;
   let refill=false;if(S.bal<SBETS[0]){S.bal+=REFILL;refill=true}
   save();sessAdd("s",res.total-bet);
-  balTok++;$("bal").textContent=fmt(before);
+  const tok=++balTok;$("bal").textContent=fmtBal(before);
   clearTimeout(SL.bt);$("banner").classList.remove("on");cab.classList.remove("win","big");setLine("Good luck");
   SL.win=null;
   const red=reduced(),now=performance.now(),g=res.grid;
@@ -1269,7 +1393,7 @@ function spinSlots(fromLever){
   SL.onDone=()=>{
     SL.tease=false;
     const tier=res.total?winTier(res.total,bet):0,[wx,wy]=center($("reels"));
-    const pay=()=>{if(id!==SL.seq)return;animBal(before,S.bal,600);balDelta(S.bal-before)};
+    const pay=()=>{if(id!==SL.seq)return;if(tok===balTok)animBal(before,S.bal,600);else renderBal();balDelta(S.bal-before)};
     if(res.total){
       const cells=new Set();res.wins.forEach(w=>{for(let r=0;r<w.n;r++)cells.add(r+":"+LINES[w.line][r])});
       SL.win={t0:performance.now(),lines:res.wins.map(w=>w.line),cells};
@@ -1351,10 +1475,12 @@ function setView(){
 function show(v,fromHash){
   if(!VIEWS[v])v="lobby";
   if(v===view)return;
+  if(ad.busy)return; // an ad is opening
   if(locked){toast("Wait for this spin to finish.");return}
   if(view==="roulette"){bets.clear();undo.length=0;lastKey=null} // chips left on the felt go back to the stack
   view=v;setView();layout();renderAll();
   const el=$(VIEWS[v]);el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter"); // measured first, then animated in
+  if(v==="lobby")adLeaveRoom();
   if(!fromHash){try{const h=v==="lobby"?"":v;if(location.hash.replace("#","")!==h)location.hash=h}catch(e){}}
 }
 function casinoFonts(){buildSprites();if(view==="slots")drawReels(performance.now());lobbyArt()}
@@ -1385,7 +1511,15 @@ function casinoInit(d){
   casinoReady=true;
   const h=location.hash.replace("#","");
   view=d&&VIEWS[d.view]?d.view:VIEWS[h]?h:"lobby";
-  setView();
+  setView();adInit();
+}
+
+/* Android back button (MainActivity): true when the game used the press, false in the lobby */
+function dzcBack(){
+  if(!S)return false;
+  if(!$("sheet").hidden){$("sheetX").click();return true}
+  if(view==="lobby")return false;
+  show("lobby");return true;
 }
 
 /* boot */

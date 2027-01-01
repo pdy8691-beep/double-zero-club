@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
 
@@ -34,5 +35,25 @@ public class MainActivity extends BridgeActivity {
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().getSettings().setTextZoom(100);
         }
+        // 뒤로 가기: 게임방이나 메뉴에서는 로비로 돌아가고, 로비에서만 앱을 뒤로 보낸다
+        getOnBackPressedDispatcher().addCallback(
+            this,
+            new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    WebView web = getBridge() == null ? null : getBridge().getWebView();
+                    if (web == null) {
+                        moveTaskToBack(true);
+                        return;
+                    }
+                    web.evaluateJavascript(
+                        "typeof dzcBack==='function'&&dzcBack()",
+                        used -> {
+                            if (!"true".equals(used)) moveTaskToBack(true);
+                        }
+                    );
+                }
+            }
+        );
     }
 }

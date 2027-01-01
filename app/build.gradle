@@ -10,6 +10,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode project.ext.doubleZeroClub.versionCode.toInteger()
         versionName project.ext.doubleZeroClub.versionName
+        manifestPlaceholders = [admobAppId: project.ext.doubleZeroClub.appId]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'

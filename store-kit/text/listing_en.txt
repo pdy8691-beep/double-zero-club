@@ -13,8 +13,8 @@ Double Zero Club is a small, single-player social casino played only with free v
 VIRTUAL CHIPS ONLY. FREE TO PLAY. NO REAL MONEY GAMBLING OR PRIZES.
 All chips are free, have no cash value, and cannot be bought, sold or cashed out. Winning here says nothing about results at real money gambling. The game is for entertainment only and is intended for adults (18 and over).
 
-NO ADS · NO IN-APP PURCHASES · NO ACCOUNT · WORKS OFFLINE
-Double Zero Club has no advertising, no purchases and no sign-in. It does not ask for internet access, does not collect any data, and everything you do stays on your phone.
+NO IN-APP PURCHASES · NO ACCOUNT · WORKS OFFLINE
+Double Zero Club has no purchases and no sign-in, and you can play without a connection. Your chips and level stay on your phone. The app contains ads: an optional ad in the lobby gives free chips, and now and then an ad appears between rooms. Ads never appear on a table or a machine.
 
 ROULETTE — DOUBLE-ZERO WHEEL, FULL BETTING LAYOUT
 • The classic American wheel with 0 and 00 — 38 pockets, 35 to 1 on a straight-up number.
@@ -30,7 +30,7 @@ SLOTS — THREE REELS, FIVE LINES, ONE BRASS LEVER
 
 PROGRESSION THAT COSTS NOTHING
 • Start with 100,000 free chips.
-• Collect a free chip bonus every 5 minutes.
+• Collect a free chip bonus every 5 minutes, or watch an optional ad for more free chips.
 • Earn XP on every spin and every bet — each new level pays bonus chips.
 • Recent results strip, win celebrations, sound and haptics.
 
@@ -39,7 +39,7 @@ Open the menu to see every payout, every inside-bet tap rule and the slots pays 
 
 THE FINE PRINT
 • Virtual chips only. Free to play. No real money gambling or prizes.
-• No real-money gambling, no cash-out, no purchases, no ads, no accounts, no data collection.
+• No real-money gambling, no cash-out, no purchases, no accounts. Contains ads.
 • Intended for adults (18+). For entertainment only. Play for fun.
 
 Double Zero Club — a quiet high-limit room at night, in your pocket.

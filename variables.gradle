@@ -14,3 +14,5 @@ ext {
     androidxEspressoCoreVersion = '3.7.0'
     cordovaAndroidVersion = '14.0.1'
 }
+// 광고 SDK 버전 고정 (콜카타 게임과 같은 계열)
+ext.playServicesAdsVersion = '25.4.0'

@@ -386,7 +386,7 @@ def make_feature():
     sub = "AMERICAN ROULETTE  ·  SLOTS"
     m = tracked_text_mask(sub, f_sub, tracking=3 * S)
     paint_alpha(img, IVORY + (245,), (x0, 304 * S), m)
-    tag = "FREE VIRTUAL CHIPS  ·  NO ADS  ·  OFFLINE"
+    tag = "FREE VIRTUAL CHIPS  ·  PLAY OFFLINE"
     m2 = tracked_text_mask(tag, f_tag, tracking=2 * S)
     paint_alpha(img, GOLD_HI + (255,), (x0, 356 * S), m2)
     fine = "Virtual chips only. No real money gambling or prizes. 18+"

@@ -9,7 +9,10 @@ def cfg = [
     versionCode  : value('versionCode', '1'),
     versionName  : value('versionName', '1.0.0'),
     privacyUrl   : value('privacyUrl', ''),
-    storeUrl     : value('storeUrl', '')
+    storeUrl     : value('storeUrl', ''),
+    appId        : value('admobAppId', ''),
+    interstitial : value('admobInterstitial', ''),
+    rewarded     : value('admobRewarded', '')
 ]
 
 if (!(cfg.applicationId ==~ /[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+/)) fail("applicationId 가 올바르지 않습니다. 영문 소문자·숫자·점만 씁니다 (예: com.parkdoyeon.doublezero): ${cfg.applicationId}")
@@ -20,6 +23,24 @@ if (cfg.applicationId == 'com.example' || cfg.applicationId.startsWith('com.exam
 if (!(cfg.versionCode ==~ /[1-9][0-9]{0,8}/)) fail("versionCode 는 1, 2, 3 같은 정수여야 합니다: ${cfg.versionCode}")
 ['privacyUrl', 'storeUrl'].each { if (cfg[it] && !cfg[it].startsWith('https://')) fail("${it} 는 https:// 로 시작해야 합니다: ${cfg[it]}") }
 
-logger.lifecycle('[Double Zero Club] ' + cfg.applicationId + ' ' + cfg.versionName + ' (' + cfg.versionCode + ')' + (cfg.privacyUrl ? '' : '  (privacyUrl is empty)'))
+// AdMob ID: 셋 다 비었으면 구글 데모 ID(테스트), 아니면 셋 다 이 게임의 것이어야 한다
+def DEMO = 'ca-app-pub-3940256099942544'
+def ids = ['appId', 'interstitial', 'rewarded'], filled = ids.findAll { cfg[it] }
+if (filled && filled.size() < 3) fail('AdMob ID 3개 중 일부만 들어 있습니다. 빈 항목: ' + (ids - filled))
+cfg.adsReal = filled.size() == 3
+if (cfg.adsReal) {
+    if (!(cfg.appId ==~ /ca-app-pub-\d{16}~\d{10}/)) fail("admobAppId 가 올바르지 않습니다. 앱 ID에는 물결표(~)가 있습니다: ${cfg.appId}")
+    ['interstitial', 'rewarded'].each { if (!(cfg[it] ==~ /ca-app-pub-\d{16}\/\d{10}/)) fail("광고 단위 ID(${it})가 올바르지 않습니다. 빗금(/)이 있어야 합니다: ${cfg[it]}") }
+    if (cfg.interstitial == cfg.rewarded) fail('전면과 보상형에 같은 광고 단위 ID가 들어 있습니다')
+    if (ids.collect { cfg[it].substring(0, 27) }.toSet().size() > 1) fail('AdMob ID 3개의 게시자 번호가 서로 다릅니다')
+    if (ids.any { cfg[it].startsWith(DEMO) }) fail('구글 테스트 ID는 넣지 말고 비워 두세요')
+} else {
+    cfg.appId = DEMO + '~3347511713'; cfg.interstitial = DEMO + '/1033173712'; cfg.rewarded = DEMO + '/5224354917'
+}
+def js = '/* generated from double-zero-club.properties. Do not edit. */\nwindow.DZC_ADS = ' + groovy.json.JsonOutput.toJson([real: cfg.adsReal, interstitial: cfg.interstitial, rewarded: cfg.rewarded]) + ';\n'
+def out = file('src/main/assets/public/ads-config.js')
+if (!out.exists() || out.getText('UTF-8') != js) out.write(js, 'UTF-8')
+
+logger.lifecycle('[Double Zero Club] ' + cfg.applicationId + ' ' + cfg.versionName + ' (' + cfg.versionCode + ')' + (cfg.adsReal ? '  ads: REAL' : '  ads: TEST in debug, OFF in release') + (cfg.privacyUrl ? '' : '  (privacyUrl is empty)'))
 
 ext.doubleZeroClub = cfg
